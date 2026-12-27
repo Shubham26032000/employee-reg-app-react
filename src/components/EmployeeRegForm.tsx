@@ -96,42 +96,6 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
     resetForm();
   };
 
-  const userNameChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const target = e.target.value;
-    setFormData((prev) => ({ ...prev, username: target }));
-    setFormErrorHandler((prev) => ({
-      ...prev,
-      usernameError: !isEmpty(target) ? "" : USERNAME_ERROR,
-    }));
-  };
-
-  const emailChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const target = e.target.value;
-    setFormData((prev) => ({ ...prev, email: target }));
-    setFormErrorHandler((prev) => ({
-      ...prev,
-      emailError: !isEmpty(target) ? "" : EMAIL_ERROR,
-    }));
-  };
-
-  const departmentChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    const target = e.target.value;
-    setFormData((prev) => ({ ...prev, department: target }));
-    setFormErrorHandler((prev) => ({
-      ...prev,
-      departmentError: !isEmpty(target) ? "" : DEPARTMENT_ERROR,
-    }));
-  };
-
-  const changeWorkMode = (e: ChangeEvent<HTMLInputElement>) => {
-    const target = e.target.value;
-    setFormData((prev) => ({ ...prev, workMode: target }));
-    setFormErrorHandler((prev) => ({
-      ...prev,
-      workmodeError: isEmpty(target) ? WORK_MODE_ERROR : "",
-    }));
-  };
-
   const changeAcceptTerm = (e: ChangeEvent<HTMLInputElement>) => {
     const target = e.target.checked;
     setFormData((prev) => ({ ...prev, acceptTerm: target }));
@@ -173,6 +137,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
               className="customInput"
               id="username"
               type="text"
+              name="username"
               placeholder="Username"
               value={formData?.username}
               onChange={handleChange}
@@ -185,6 +150,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
               className="customInput"
               id="email"
               type="email"
+              name="email"
               placeholder="user@xyz.com"
               value={formData?.email}
               onChange={handleChange}
@@ -197,6 +163,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
             <select
               id="Department"
               value={formData?.department}
+              name="department"
               onChange={handleChange}
             >
               <option value="" disabled>

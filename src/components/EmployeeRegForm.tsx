@@ -55,7 +55,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
     const { name, value } = e.target;
     const { errorKey, message } =
       FIELD_ERRORS[name as keyof typeof FIELD_ERRORS];
-    setFormData((prev) => ({ ...prev, name: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     setFormErrorHandler((prev) => ({
       ...prev,
       [errorKey]: isEmpty(value) ? message : "",
@@ -233,7 +233,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
               id="acceptTerm"
               type="checkbox"
               checked={formData?.acceptTerm}
-              onChange={handleChange}
+              onChange={changeAcceptTerm}
             />
             <label htmlFor="acceptTerm">Accept terms & Lisence</label>
           </div>

@@ -3,11 +3,8 @@ import { useState, type ChangeEvent } from "react";
 import {
   ACCEPT_TERM_ERROR,
   DEPARTMENT_ERROR,
-  DepartmentError,
   EMAIL_ERROR,
-  EmailError,
   USERNAME_ERROR,
-  UsernameError,
   WORK_MODE_ERROR,
 } from "../utils/Constants";
 import type { Employee } from "../types";
@@ -37,11 +34,6 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
   // const [workMode, setWorkMode] = useState("");
   // const [acceptTerm, setAcceptTerm] = useState(false);
 
-  const [usernameError, setUsernameError] = useState("");
-  const [emailError, setEmailError] = useState("");
-  const [departmentError, setDepartmentError] = useState("");
-  const [workmodeError, setWorkModeError] = useState("");
-  const [acceptTermError, setAcceptTermError] = useState("");
   const [formErrorHandler, setFormErrorHandler] = useState<{
     usernameError: string;
     emailError: string;
@@ -66,11 +58,13 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
       isEmpty(formData.workMode) ||
       !formData.acceptTerm
     ) {
-      setDepartmentError(isEmpty(formData.department) ? DepartmentError : "");
-      setUsernameError(isEmpty(formData.username) ? UsernameError : "");
-      setEmailError(isEmpty(formData.email) ? EmailError : "");
-      setWorkModeError(isEmpty(formData.workMode) ? WORK_MODE_ERROR : "");
-      setAcceptTermError(formData.acceptTerm ? "" : "Please accept the terms");
+      setFormErrorHandler({
+        departmentError: isEmpty(formData.department) ? DEPARTMENT_ERROR : "",
+        usernameError: isEmpty(formData.username) ? USERNAME_ERROR : "",
+        emailError: isEmpty(formData.email) ? EMAIL_ERROR : "",
+        workmodeError: isEmpty(formData.workMode) ? WORK_MODE_ERROR : "",
+        acceptTermError: formData.acceptTerm ? "" : ACCEPT_TERM_ERROR,
+      });
       return;
     }
     // register user clear form;

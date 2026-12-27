@@ -28,12 +28,6 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
     acceptTerm: false,
   });
 
-  // const [username, setUserName] = useState("");
-  // const [email, setEmail] = useState("");
-  // const [department, setDepartment] = useState("");
-  // const [workMode, setWorkMode] = useState("");
-  // const [acceptTerm, setAcceptTerm] = useState(false);
-
   const [formErrorHandler, setFormErrorHandler] = useState<{
     usernameError: string;
     emailError: string;
@@ -47,6 +41,27 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
     workmodeError: "",
     acceptTermError: "",
   });
+  const FIELD_ERRORS = {
+    username: { errorKey: "usernameError", message: USERNAME_ERROR },
+    email: { errorKey: "emailError", message: EMAIL_ERROR },
+    department: { errorKey: "departmentError", message: DEPARTMENT_ERROR },
+    workMode: { errorKey: "workmodeError", message: WORK_MODE_ERROR },
+    acceptTerm: { errorKey: "acceptTermError", message: ACCEPT_TERM_ERROR },
+  };
+
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>,
+  ) => {
+    const { name, value } = e.target;
+    const { errorKey, message } =
+      FIELD_ERRORS[name as keyof typeof FIELD_ERRORS];
+    setFormData((prev) => ({ ...prev, name: value }));
+    setFormErrorHandler((prev) => ({
+      ...prev,
+      [errorKey]: isEmpty(value) ? message : "",
+    }));
+  };
+
   const workModeOptions = ["Office", "Hybrid", "Remote"];
 
   const handleRegistration = (e: React.FormEvent) => {
@@ -160,7 +175,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
               type="text"
               placeholder="Username"
               value={formData?.username}
-              onChange={(e) => userNameChange(e)}
+              onChange={handleChange}
             />
           </div>
           <label htmlFor="email">Email</label>
@@ -172,7 +187,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
               type="email"
               placeholder="user@xyz.com"
               value={formData?.email}
-              onChange={(e) => emailChange(e)}
+              onChange={handleChange}
             />
           </div>
 
@@ -182,7 +197,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
             <select
               id="Department"
               value={formData?.department}
-              onChange={(e) => departmentChange(e)}
+              onChange={handleChange}
             >
               <option value="" disabled>
                 Select department
@@ -205,7 +220,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
                     name="workMode"
                     checked={formData?.workMode === option}
                     value={option}
-                    onChange={(e) => changeWorkMode(e)}
+                    onChange={handleChange}
                   />
                   {option}
                 </label>
@@ -218,7 +233,7 @@ const EmployeeRegForm = ({ setEmployeeList }: EmployeeRegProps) => {
               id="acceptTerm"
               type="checkbox"
               checked={formData?.acceptTerm}
-              onChange={(e) => changeAcceptTerm(e)}
+              onChange={handleChange}
             />
             <label htmlFor="acceptTerm">Accept terms & Lisence</label>
           </div>

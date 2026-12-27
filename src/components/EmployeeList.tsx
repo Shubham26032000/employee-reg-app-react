@@ -8,12 +8,11 @@ interface EmployeeListProps {
 const EmployeeList = ({ employeeList, viewEmployee }: EmployeeListProps) => {
   const getEmployeeRow = (employee: Employee) => {
     return (
-      <tr>
+      <tr key={employee.id}>
         <td>{employee.id}</td>
         <td>{employee.name}</td>
         <td>{employee.email}</td>
         <td>{employee.department}</td>
-        <td>{employee.experience}</td>
         <td>
           <button
             style={{ backgroundColor: "#53ff03" }}
@@ -32,12 +31,13 @@ const EmployeeList = ({ employeeList, viewEmployee }: EmployeeListProps) => {
       <div className="tableHolder">
         <table>
           <thead>
-            <th>ID</th>
-            <th>USERNAME</th>
-            <th>EMAIL</th>
-            <th>DEPARTMENT</th>
-            <th>EXPERIENCE</th>
-            <th>Details</th>
+            <tr>
+              <th>ID</th>
+              <th>USERNAME</th>
+              <th>EMAIL</th>
+              <th>DEPARTMENT</th>
+              <th>Details</th>
+            </tr>
           </thead>
           <tbody>
             {employeeList.map((employee) => {
